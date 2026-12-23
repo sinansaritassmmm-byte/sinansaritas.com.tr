@@ -128,11 +128,6 @@ export default function Page() {
               </a>
             </div>
 
-            <div className="hero-highlight">
-              <span>📍 İstanbul</span>
-              <span>📑 SMMM Ruhsatlı</span>
-              <span>👨‍💼 KOBİ ve bireysel mükellefler</span>
-            </div>
           </div>
         </section>
 
@@ -142,11 +137,9 @@ export default function Page() {
         {/* SEKTÖRLER */}
 <section className="section" id="sektorler">
   <div className="container">
-    <h2 className="section-title">Hizmet Verdiğimiz Sektörler</h2>
+    <h2 className="section-title">Sektörlere Göre Muhasebe</h2>
     <p className="section-intro">
-      Farklı sektörlerin muhasebe, vergi ve mevzuat ihtiyaçlarına özel çözümler
-      sunuyoruz. Aşağıdaki sektörlerden size uygun olanı seçerek detaylı bilgi
-      alabilirsiniz.
+      Faaliyet alanına göre muhasebe, vergi, bordro ve e-Belge işlemleri.
     </p>
 
     <div className="grid">
@@ -155,15 +148,14 @@ export default function Page() {
         <h3>🛒 E-Ticaret</h3>
         <p>
           Pazaryeri, e-ticaret sitesi ve online satış yapan firmalar için
-          e-fatura, KDV ve stok odaklı muhasebe çözümleri.
+          e-Fatura, KDV ve stok işlemleri.
         </p>
       </a>
 
       <a href="/sektorler/kargo-kurye-muhasebe" className="card">
         <h3>🚚 Kargo & Kurye</h3>
         <p>
-          Kurye, dağıtım ve lojistik firmalarına özel gider, araç, SGK ve
-          sözleşme süreçlerinin takibi.
+          Kurye ve dağıtım işletmelerinde araç giderleri, SGK ve sözleşme takibi.
         </p>
       </a>
 
@@ -179,8 +171,7 @@ export default function Page() {
       <a href="/sektorler/imalat-sanayi-muhasebe" className="card">
         <h3>🏭 İmalat & Sanayi</h3>
         <p>
-          Üretim yapan işletmeler için maliyet, stok, fire ve kapasite odaklı
-          muhasebe çözümleri.
+          Üretim işletmelerinde maliyet, stok, fire ve kapasite takibi.
         </p>
       </a>
 
@@ -216,8 +207,7 @@ export default function Page() {
           <div className="container">
             <h2 className="section-title">Hizmetler</h2>
             <p className="section-intro">
-              Mali yükümlülüklerinizi güvenle yönetmeniz için uçtan uca hizmet
-              sunuyorum.
+              Defter kayıtları, vergi beyannameleri, bordro ve e-Belge işlemleri.
             </p>
           </div>
         </section>

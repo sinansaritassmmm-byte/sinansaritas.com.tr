@@ -2,8 +2,7 @@ export const sektorler = {
   "e-ticaret-muhasebe": {
     title: "E-Ticaret Firmaları İçin Muhasebe ve Mali Müşavirlik",
     intro: [
-      "E-ticaret firmalarında muhasebe; pazar yeri komisyonları, iade işlemleri ve KDV ayrıştırmaları nedeniyle klasik işletmelere göre daha karmaşıktır.",
-      "Sinan Sarıtaş SMMM olarak e-ticaret yapan firmalara özel muhasebe ve vergi danışmanlığı hizmetleri sunuyoruz.",
+      "E-ticaret muhasebesinde pazaryeri komisyonları, iadeler ve KDV işlemleri ayrı ayrı takip edilir.",
     ],
     services: [
       "E-Fatura, E-Arşiv ve E-Defter süreçleri",

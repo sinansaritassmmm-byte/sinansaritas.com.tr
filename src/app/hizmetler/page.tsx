@@ -3,7 +3,7 @@
     {
       title: "Aylık Muhasebe & Beyannameler",
       desc:
-        "KDV, Muhtasar/Prim, Geçici Vergi, BA–BS, Kurumlar/Gelir ve diğer tüm beyan süreçlerini düzenli takip eder; kayıt–beyan uyumunu koruruz.",
+        "KDV, Muhtasar ve Prim Hizmet, geçici vergi, gelir ve kurumlar vergisi beyannamelerinin hazırlanması, tahakkuk ve dönem sonu kayıt kontrolleri.",
       bullets: [
         "KDV / Muhtasar / Geçici vergi",
         "E-beyanname ve tahakkuk takibi",
@@ -13,31 +13,31 @@
     {
       title: "E-Defter / E-Fatura / E-Arşiv Süreç Yönetimi",
       desc:
-        "E-belge süreçlerini baştan sona kurar, hatasız düzen ve mutabakatla ilerleriz. GİB uyumlu e-belge akışı ve arşiv düzeni oluştururuz.",
-      bullets: ["E-fatura / E-arşiv", "E-defter berat süreçleri", "Kontrol & hata önleme"],
+        "e-Fatura ve e-Arşiv süreçlerinin kurulumu, e-Defter ve berat işlemleri, kayıt ve arşiv kontrolleri.",
+      bullets: ["e-Fatura ve e-Arşiv", "e-Defter ve berat işlemleri", "Kayıt ve arşiv kontrolleri"],
     },
     {
       title: "SGK, Bordro ve Personel İşlemleri",
       desc:
-        "İşe giriş/çıkış, bordro ve SGK bildirgelerini mevzuata uygun şekilde yönetir; işçilik maliyeti hesaplarıyla karar süreçlerinizi destekleriz.",
+        "İşe giriş ve çıkış bildirimleri, ücret bordroları, SGK bildirimleri ve işçilik maliyeti hesapları.",
       bullets: ["Bordro", "SGK bildirgeleri", "İşçilik maliyeti hesapları"],
     },
     {
       title: "Raporlama & Finansal Görünürlük",
       desc:
-        "Gelir-gider, kârlılık ve nakit akışı perspektifi ile yönetim için anlaşılır raporlar üretiriz. Aylık sürprizleri azaltan sistem kurarız.",
+        "Aylık gelir-gider, kârlılık ve nakit akışı raporlarının hazırlanması.",
       bullets: ["Nakit akışı", "Kârlılık analizi", "Aylık yönetim raporları"],
     },
     {
       title: "Şirket Kuruluş & Yapılandırma",
       desc:
-        "Şahıs / Ltd / A.Ş. kuruluş süreçleri, vergi dairesi ve e-belge geçiş planı dahil; işletmenin ilk günden doğru düzende başlamasını sağlarız.",
+        "Şahıs işletmesi, limited ve anonim şirket kuruluşunda vergi dairesi işlemleri, hesap planı ve e-Belge geçişine ilişkin destek.",
       bullets: ["Şirket kuruluş süreçleri", "E-belge geçiş planı", "Hesap planı kurgu"],
     },
     {
       title: "Danışmanlık & Uygulama Desteği",
       desc:
-        "Mevzuat yorumundan uygulamaya kadar pratik, uygulanabilir danışmanlık verir; sektörünüze uygun süreçleri birlikte kurarız.",
+        "Vergi ve muhasebe mevzuatının uygulanmasına ilişkin danışmanlık ve süreç düzenleme desteği.",
       bullets: ["Mevzuat & uygulama", "Süreç tasarımı", "Denetim öncesi hazırlık"],
     },
   ];
@@ -80,18 +80,8 @@
           </a>
         </div>
 
-        <div className="hero-highlight" style={{ marginTop: 14 }}>
-          <span>📍 İstanbul / Sarıyer</span>
-          <span>📑 SMMM Ruhsatlı</span>
-          <span>✅ E-Defter & E-Fatura süreç yönetimi</span>
-        </div>
-
         <section className="section" style={{ paddingTop: 26 }}>
           <h2 className="section-title">Hizmet Kapsamı</h2>
-          <p className="section-intro" style={{ maxWidth: 900 }}>
-            Aşağıdaki başlıklar, en sık talep edilen hizmet alanlarını özetler. İşletmenizin özel durumuna göre
-            kapsam birlikte netleştirilir.
-          </p>
 
           <div className="grid">
             {hizmetler.map((h) => (
@@ -112,10 +102,7 @@
 
         <section className="section" style={{ paddingTop: 10 }}>
           <div className="card" style={{ padding: 18 }}>
-            <h2 style={{ marginTop: 0 }}>Hatayı azaltan çalışma düzeni</h2>
-            <p style={{ marginBottom: 10 }}>
-              “Tek rapor” yerine, kayıt–beyan–tahsilat uyumunu koruyan düzen kurmak hedefimiz:
-            </p>
+            <h2 style={{ marginTop: 0 }}>Kayıt ve Mutabakat Kontrolleri</h2>
             <ul style={{ paddingLeft: 18, margin: 0 }}>
               <li style={{ margin: "6px 0" }}>
                 Banka/pos hareketleri ↔ satış/fatura ↔ e-belge kontrolü
@@ -131,10 +118,7 @@
         </section>
 
         <section className="section" style={{ paddingTop: 10 }}>
-          <h2 className="section-title">Sektör odaklı sayfalar</h2>
-          <p className="section-intro" style={{ maxWidth: 900 }}>
-            Bazı sektörlerde süreçler daha hassastır. Örnek sektör sayfaları:
-          </p>
+          <h2 className="section-title">Sektörlere Göre Muhasebe</h2>
 
           <div className="grid">
             {sektorler.map((s) => (

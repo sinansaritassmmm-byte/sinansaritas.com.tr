@@ -4,9 +4,9 @@
       <div className="container">
         <h1>Gıda Sektörü Muhasebe & Mali Müşavirlik</h1>
         <p>
-          Gıda Sektörü alanında faaliyet gösteren işletmeler için; beyanname süreçleri,
-          e-Fatura/e-Arşiv, e-Defter, SGK ve raporlama konularında düzenli ve güvenilir
-          muhasebe desteği sunuyorum.
+          Gıda Sektörü alanında faaliyet gösteren işletmelerde beyanname,
+          e-Fatura, e-Arşiv, e-Defter, SGK ve raporlama işlemleri hizmet kapsamına göre
+          yürütülür.
         </p>
 
         <ul style={{ marginTop: 16, lineHeight: 1.8 }}>

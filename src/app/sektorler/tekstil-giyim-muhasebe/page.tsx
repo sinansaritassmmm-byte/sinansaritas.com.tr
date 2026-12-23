@@ -4,9 +4,9 @@
       <div className="container">
         <h1>Tekstil & Giyim Muhasebe & Mali Müşavirlik</h1>
         <p>
-          Tekstil & Giyim alanında faaliyet gösteren işletmeler için; beyanname süreçleri,
-          e-Fatura/e-Arşiv, e-Defter, SGK ve raporlama konularında düzenli ve güvenilir
-          muhasebe desteği sunuyorum.
+          Tekstil & Giyim alanında faaliyet gösteren işletmelerde beyanname,
+          e-Fatura, e-Arşiv, e-Defter, SGK ve raporlama işlemleri hizmet kapsamına göre
+          yürütülür.
         </p>
 
         <ul style={{ marginTop: 16, lineHeight: 1.8 }}>
