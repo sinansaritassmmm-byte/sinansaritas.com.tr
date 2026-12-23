@@ -61,9 +61,9 @@
         </h1>
 
         <p className="hero-subtitle" style={{ maxWidth: 900 }}>
-          İşletmenizin vergi ve muhasebe süreçlerini düzenli, şeffaf ve mevzuata uygun şekilde yönetmek için
-          uçtan uca hizmet sunuyorum. İstanbul / Sarıyer merkezli çalışıyorum; uzaktan hizmet modeliyle Türkiye
-          geneline destek verebilirim.
+          İstanbul Sarıyer’de muhasebe, beyanname, bordro ve e-Belge süreçlerine
+          ilişkin hizmetler. Hizmetin kapsamı işletmenin faaliyet alanına ve
+          ihtiyaçlarına göre belirlenir.
         </p>
 
         <div className="hero-actions" style={{ marginTop: 18 }}>
@@ -73,7 +73,7 @@
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp ile Hızlı İletişim
+            WhatsApp
           </a>
           <a className="btn btn-outline" href="/iletisim">
             İletişim Bilgileri
@@ -158,17 +158,15 @@
 
         <section className="section" style={{ paddingTop: 10 }}>
           <div className="contact-box">
-            <p className="contact-box-title">Ücretsiz Ön Görüşme</p>
+            <p className="contact-box-title">İletişim</p>
             <p className="contact-box-text">
-              İşletmenizin mevcut durumunu kısaca anlatın; size uygun yol haritasını birlikte çıkaralım.
+              Büro adresi ve iletişim bilgilerine İletişim sayfasından ulaşabilirsiniz.
             </p>
             <a
               className="btn btn-primary full"
-              href="https://wa.me/905435172198"
-              target="_blank"
-              rel="noreferrer"
+              href="/iletisim"
             >
-              WhatsApp’tan Yaz
+              İletişim Bilgileri
             </a>
           </div>
         </section>

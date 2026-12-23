@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
+import { GET as getTcmb } from "../tcmb/route";
 
 export async function GET() {
   try {
-    // /api/tcmb'yi çağırıp aynı cevabı döndürebilirsin (tek kaynak)
-    const r = await fetch("http://localhost:3000/api/tcmb", { cache: "no-store" });
+    const r = await getTcmb();
 
     if (!r.ok) {
       return NextResponse.json(

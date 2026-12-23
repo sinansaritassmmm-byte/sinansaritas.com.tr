@@ -4,8 +4,8 @@ export async function GET() {
   try {
     // TCMB today.xml
     const res = await fetch("https://www.tcmb.gov.tr/kurlar/today.xml", {
-      // Server-side fetch; caching'i response header ile yöneteceğiz
       cache: "no-store",
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!res.ok) {
@@ -26,22 +26,27 @@ export async function GET() {
 
       if (!block) return null;
 
-      const buying = block.match(/<ForexBuying>(.*?)<\/ForexBuying>/)?.[1] ?? null;
-      const selling = block.match(/<ForexSelling>(.*?)<\/ForexSelling>/)?.[1] ?? null;
-
       const toNum = (v: string | null) => {
         if (!v) return null;
         const n = parseFloat(v.replace(",", "."));
         return Number.isFinite(n) ? n : null;
       };
 
-      return { buying: toNum(buying), selling: toNum(selling) };
+      return {
+        buying:
+          toNum(block.match(/<ForexBuying>(.*?)<\/ForexBuying>/)?.[1] ?? null) ??
+          toNum(block.match(/<BanknoteBuying>(.*?)<\/BanknoteBuying>/)?.[1] ?? null),
+        selling:
+          toNum(block.match(/<ForexSelling>(.*?)<\/ForexSelling>/)?.[1] ?? null) ??
+          toNum(block.match(/<BanknoteSelling>(.*?)<\/BanknoteSelling>/)?.[1] ?? null),
+      };
     };
 
     const currencies = ["USD", "EUR", "GBP", "CHF", "JPY", "SAR", "RUB", "AUD", "CAD", "SEK", "NOK", "DKK", "KWD", "QAR"] as const;
+    const sourceCodes = Array.from(text.matchAll(/\bCurrencyCode="([A-Z]{3})"/g), (match) => match[1]);
 
     const data: Record<string, { buying: number | null; selling: number | null }> = {};
-    for (const c of currencies) {
+    for (const c of new Set([...currencies, ...sourceCodes])) {
       data[c] = pick(c) ?? { buying: null, selling: null };
     }
 

@@ -16,11 +16,6 @@
           <li>Nakit akışı, kârlılık ve gelir-gider raporları</li>
           <li>Mevzuata uygun kayıt düzeni ve kontrol</li>
         </ul>
-
-        <p style={{ marginTop: 16 }}>
-          Detaylı bilgi ve fiyatlandırma için sayfanın altındaki WhatsApp bağlantısından
-          hızlıca iletişime geçebilirsiniz.
-        </p>
       </div>
     </main>
   );

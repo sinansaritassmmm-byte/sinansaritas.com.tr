@@ -7,11 +7,9 @@ export default function SectorCTA({ sector }: Props) {
     <section className="section">
       <div className="container">
         <div className="card" style={{ textAlign: "center" }}>
-          <h2>{sector} İçin Muhasebe Desteği Alın</h2>
+          <h2>{sector} İçin İletişim</h2>
           <p style={{ marginTop: 8 }}>
-            {sector} sektörüne özel muhasebe, mali müşavirlik ve danışmanlık
-            hizmetleri hakkında detaylı bilgi almak için benimle iletişime
-            geçebilirsiniz.
+            Büro adresi, telefon ve e-posta bilgileri.
           </p>
 
           <div
@@ -23,16 +21,7 @@ export default function SectorCTA({ sector }: Props) {
               flexWrap: "wrap",
             }}
           >
-            <a
-              className="btn btn-primary"
-              href="https://wa.me/905435172198"
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp ile İletişim
-            </a>
-
-            <a className="btn btn-outline" href="/#iletisim">
+            <a className="btn btn-outline" href="/iletisim">
               İletişim Bilgileri
             </a>
           </div>
