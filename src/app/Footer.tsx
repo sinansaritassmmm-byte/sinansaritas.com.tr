@@ -1,9 +1,11 @@
-import KvkkModal from "./KvkkModal";
+import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="p-6 text-center bg-gray-100">
-      <KvkkModal />
+    <footer className="section">
+      <div className="container">
+        <Link href="/kvkk">KVKK Aydınlatma Metni</Link>
+      </div>
     </footer>
   );
 }

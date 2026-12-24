@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <main className="section">
       <div className="container">
-        <h1 className="section-title">Hizmet Verdiğimiz Sektörler</h1>
+        <h1 className="section-title">Sektörlere Göre Muhasebe</h1>
         <p className="section-intro">
           Aşağıdaki sektör sayfalarından detaylara ulaşabilirsiniz.
         </p>

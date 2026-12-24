@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 export default function Navbar() {
   const pathname = usePathname();
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
     <header className="site-header">
@@ -43,6 +44,14 @@ export default function Navbar() {
                 className={isActive("/pratik-bilgiler") ? "active" : ""}
               >
                 Pratik Bilgiler
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/sektorler"
+                className={isActive("/sektorler") ? "active" : ""}
+              >
+                Sektörler
               </Link>
             </li>
             <li>

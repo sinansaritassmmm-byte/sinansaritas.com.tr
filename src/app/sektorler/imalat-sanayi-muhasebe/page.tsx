@@ -4,9 +4,9 @@
       <div className="container">
         <h1>İmalat & Sanayi Muhasebe & Mali Müşavirlik</h1>
         <p>
-          İmalat & Sanayi alanında faaliyet gösteren işletmeler için; beyanname süreçleri,
-          e-Fatura/e-Arşiv, e-Defter, SGK ve raporlama konularında düzenli ve güvenilir
-          muhasebe desteği sunuyorum.
+          İmalat & Sanayi alanında faaliyet gösteren işletmelerde beyanname,
+          e-Fatura, e-Arşiv, e-Defter, SGK ve raporlama işlemleri hizmet kapsamına göre
+          yürütülür.
         </p>
 
         <ul style={{ marginTop: 16, lineHeight: 1.8 }}>
@@ -16,11 +16,6 @@
           <li>Nakit akışı, kârlılık ve gelir-gider raporları</li>
           <li>Mevzuata uygun kayıt düzeni ve kontrol</li>
         </ul>
-
-        <p style={{ marginTop: 16 }}>
-          Detaylı bilgi ve fiyatlandırma için sayfanın altındaki WhatsApp bağlantısından
-          hızlıca iletişime geçebilirsiniz.
-        </p>
       </div>
     </main>
   );

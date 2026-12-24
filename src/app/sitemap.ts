@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/hizmetler`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/pratik-bilgiler`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/iletisim`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
     { url: `${baseUrl}/kvkk`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: `${baseUrl}/sektorler`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
 

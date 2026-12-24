@@ -188,10 +188,18 @@ export default function Page() {
                   lineHeight: 1.5,
                 }}
               >
-                İlgili tebliğlerde belirlenen{" "}
-                <strong>brüt satış hasılatı sınırını aşan</strong> mükellefler,
-                belirtilen tarihten itibaren e-Fatura ve e-Defter uygulamalarına
-                geçmekle yükümlüdür.
+                e-Fatura ve e-Defter kapsamı, ilgili tebliğlere göre ayrı
+                değerlendirilir. e-Faturada hasılat ve faaliyet ölçütleri,
+                e-Defterde ise bilanço esasına göre defter tutma gibi koşullar
+                önemlidir.{" "}
+                <a
+                  href="https://gib.gov.tr/mevzuat/kanun/434/teblig/8161"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: "inherit", textDecoration: "underline" }}
+                >
+                  GİB Elektronik Defter Genel Tebliği
+                </a>
               </p>
             </div>
 

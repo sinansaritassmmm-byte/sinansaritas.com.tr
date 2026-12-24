@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 /* ===========================
  *  TİPLER
@@ -11,25 +11,12 @@ type FxItem = {
   sell: string; // Satış
 };
 
-type CostResult = {
-  net: number;
-  employerCost: number;
-  employeeSgk: number;
-  employeeUnemp: number;
-  incomeTax: number;
-  stampTax: number;
-  employerSgk: number;
-  employerUnemp: number;
-};
+type FxRate = { buying: number | null; selling: number | null };
 
-/* ===========================
- *  YARDIMCI FONKSİYONLAR
- * =========================== */
-function parseNumberTR(input: string): number {
-  const cleaned = input.replace(/\./g, "").replace(",", ".");
-  const n = parseFloat(cleaned);
-  return Number.isFinite(n) ? n : NaN;
-}
+const fxNumber = new Intl.NumberFormat("tr-TR", {
+  minimumFractionDigits: 4,
+  maximumFractionDigits: 4,
+});
 
 /* ===========================
  *  ANA SAYFA
@@ -55,83 +42,33 @@ export default function Page() {
   /* ===========================
    *  TCMB TÜM KURLAR (ALIŞ / SATIŞ)
    * =========================== */
-  const [fxList, setFxList] = useState<FxItem[]>([]);
+  const [fxList, setFxList] = useState<FxItem[] | null>(null);
 
   useEffect(() => {
-  async function loadFx() {
-    try {
-      const res = await fetch("https://www.tcmb.gov.tr/kurlar/today.xml");
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, "text/xml");
+    const controller = new AbortController();
 
-      const toNum = (s?: string | null) => {
-        if (!s) return null;
-        const n = parseFloat(s.replace(",", "."));
-        return isFinite(n) ? n : null;
-      };
+    async function loadFx() {
+      try {
+        const res = await fetch("/api/tcmb", { signal: controller.signal });
+        if (!res.ok) throw new Error("Kur kaynağına ulaşılamadı.");
 
-      // Önce USD/TL satışını al (çaprazlar için lazım)
-      const usdNode = xml.querySelector(
-        'Currency[CurrencyCode="USD"] > ForexSelling'
-      );
-      const usdTl = toNum(usdNode?.textContent);
-
-      const nodes = Array.from(xml.querySelectorAll("Currency"));
-
-      const list: FxItem[] = nodes
-        .map((node) => {
-          const code = node.getAttribute("CurrencyCode");
-          if (!code) return null;
-
-          let buy =
-            toNum(node.querySelector("ForexBuying")?.textContent) ??
-            toNum(node.querySelector("BanknoteBuying")?.textContent);
-
-          let sell =
-            toNum(node.querySelector("ForexSelling")?.textContent) ??
-            toNum(node.querySelector("BanknoteSelling")?.textContent);
-
-          // Eğer doğrudan TL kuru yoksa → CrossRateUSD kullan
-          if ((buy === null || sell === null) && usdTl) {
-            const crossUsd = toNum(
-              node.querySelector("CrossRateUSD")?.textContent
-            );
-
-            if (crossUsd) {
-              buy = crossUsd * usdTl;
-              sell = crossUsd * usdTl;
-            }
-          }
-
-          if (buy === null && sell === null) return null;
-
-          const fmt = (n: number | null) =>
-            n === null ? "—" : n.toFixed(4).replace(".", ",");
-
-          return {
+        const { data } = (await res.json()) as { data: Record<string, FxRate> };
+        const items = Object.entries(data)
+          .filter(([, rate]) => rate.buying !== null || rate.selling !== null)
+          .map(([code, rate]) => ({
             code,
-            buy: fmt(buy),
-            sell: fmt(sell),
-          } as FxItem;
-        })
-        .filter(Boolean) as FxItem[];
-
-      setFxList(list);
-    } catch {
-      setFxList([
-        { code: "USD", buy: "33,1000", sell: "33,2500" },
-        { code: "EUR", buy: "36,4000", sell: "36,5500" },
-        { code: "GBP", buy: "42,2000", sell: "42,4500" },
-        { code: "CHF", buy: "38,1000", sell: "38,2500" },
-        { code: "JPY", buy: "0,2100", sell: "0,2150" },
-      ]);
+            buy: rate.buying === null ? "—" : fxNumber.format(rate.buying),
+            sell: rate.selling === null ? "—" : fxNumber.format(rate.selling),
+          }));
+        setFxList(items);
+      } catch {
+        if (!controller.signal.aborted) setFxList([]);
+      }
     }
-  }
 
-  loadFx();
-}, []);
-
+    void loadFx();
+    return () => controller.abort();
+  }, []);
 
   return (
     <>
@@ -140,19 +77,25 @@ export default function Page() {
         {/* ===========================
          *  KAYAN KUR BANDI (TÜM KURLAR)
          * =========================== */}
-        <div className="fx-marquee">
-          <div className="fx-track">
-            {fxList.map((x) => (
-              <span key={x.code}>
-                <strong>{x.code}</strong> A: {x.buy} / S: {x.sell}
-              </span>
-            ))}
-            {fxList.map((x) => (
-              <span key={x.code + "-2"}>
-                <strong>{x.code}</strong> A: {x.buy} / S: {x.sell}
-              </span>
-            ))}
-          </div>
+        <div className="fx-marquee" aria-label="TCMB döviz kurları">
+          {fxList?.length ? (
+            <div className="fx-track">
+              {fxList.map((rate) => (
+                <span key={rate.code}>
+                  <strong>{rate.code}</strong> A: {rate.buy} / S: {rate.sell}
+                </span>
+              ))}
+              {fxList.map((rate) => (
+                <span key={rate.code + "-repeat"} aria-hidden="true">
+                  <strong>{rate.code}</strong> A: {rate.buy} / S: {rate.sell}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <span className="container" role="status">
+              {fxList === null ? "TCMB kurları yükleniyor." : "TCMB kurları şu anda görüntülenemiyor."}
+            </span>
+          )}
         </div>
 
         {/* ===========================
@@ -165,34 +108,26 @@ export default function Page() {
             </p>
 
             <h1 className="hero-title">
-              KOBİ’ler ve Şirketler İçin Profesyonel Mali Müşavirlik ve
-              Muhasebe Hizmetleri
+              Mali Müşavirlik ve Muhasebe Hizmetleri
             </h1>
 
             <p className="hero-subtitle">
-              E-Defter, e-Fatura ve vergi süreçlerinde ulaşılabilir ve
-              güvenilir mali müşavirlik desteği.
+              İstanbul Sarıyer’de KOBİ’ler, şirketler ve bireysel mükellefler
+              için muhasebe, vergi, bordro ve e-Belge hizmetleri.
             </p>
 
             <div className="hero-actions">
               <a
                 className="btn btn-primary"
-                href="https://wa.me/905435172198"
-                target="_blank"
-                rel="noreferrer"
+                href="/iletisim"
               >
-                WhatsApp ile Hızlı İletişim
+                İletişim Bilgileri
               </a>
               <a className="btn btn-outline" href="#hizmetler">
                 Hizmetleri Gör
               </a>
             </div>
 
-            <div className="hero-highlight">
-              <span>📍 İstanbul</span>
-              <span>📑 SMMM Ruhsatlı</span>
-              <span>👨‍💼 KOBİ ve bireysel mükellefler</span>
-            </div>
           </div>
         </section>
 
@@ -202,11 +137,9 @@ export default function Page() {
         {/* SEKTÖRLER */}
 <section className="section" id="sektorler">
   <div className="container">
-    <h2 className="section-title">Hizmet Verdiğimiz Sektörler</h2>
+    <h2 className="section-title">Sektörlere Göre Muhasebe</h2>
     <p className="section-intro">
-      Farklı sektörlerin muhasebe, vergi ve mevzuat ihtiyaçlarına özel çözümler
-      sunuyoruz. Aşağıdaki sektörlerden size uygun olanı seçerek detaylı bilgi
-      alabilirsiniz.
+      Faaliyet alanına göre muhasebe, vergi, bordro ve e-Belge işlemleri.
     </p>
 
     <div className="grid">
@@ -215,15 +148,14 @@ export default function Page() {
         <h3>🛒 E-Ticaret</h3>
         <p>
           Pazaryeri, e-ticaret sitesi ve online satış yapan firmalar için
-          e-fatura, KDV ve stok odaklı muhasebe çözümleri.
+          e-Fatura, KDV ve stok işlemleri.
         </p>
       </a>
 
       <a href="/sektorler/kargo-kurye-muhasebe" className="card">
         <h3>🚚 Kargo & Kurye</h3>
         <p>
-          Kurye, dağıtım ve lojistik firmalarına özel gider, araç, SGK ve
-          sözleşme süreçlerinin takibi.
+          Kurye ve dağıtım işletmelerinde araç giderleri, SGK ve sözleşme takibi.
         </p>
       </a>
 
@@ -239,8 +171,7 @@ export default function Page() {
       <a href="/sektorler/imalat-sanayi-muhasebe" className="card">
         <h3>🏭 İmalat & Sanayi</h3>
         <p>
-          Üretim yapan işletmeler için maliyet, stok, fire ve kapasite odaklı
-          muhasebe çözümleri.
+          Üretim işletmelerinde maliyet, stok, fire ve kapasite takibi.
         </p>
       </a>
 
@@ -276,8 +207,7 @@ export default function Page() {
           <div className="container">
             <h2 className="section-title">Hizmetler</h2>
             <p className="section-intro">
-              Mali yükümlülüklerinizi güvenle yönetmeniz için uçtan uca hizmet
-              sunuyorum.
+              Defter kayıtları, vergi beyannameleri, bordro ve e-Belge işlemleri.
             </p>
           </div>
         </section>

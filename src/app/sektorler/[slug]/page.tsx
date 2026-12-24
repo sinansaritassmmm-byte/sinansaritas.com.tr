@@ -1,15 +1,14 @@
 import { sektorler } from "../sektorData";
 import { notFound } from "next/navigation";
-import SectorCTA from "@/app/components/SectorCTA";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export default function Page({ params }: Props) {
-  const sektor = sektorler[params.slug as keyof typeof sektorler];
-
-  if (!sektor) return notFound();
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  if (!Object.hasOwn(sektorler, slug)) return notFound();
+  const sektor = sektorler[slug as keyof typeof sektorler];
 
   return (
     <main className="section">
@@ -29,7 +28,6 @@ export default function Page({ params }: Props) {
           ))}
         </ul>
 
-        <SectorCTA />
       </div>
     </main>
   );
